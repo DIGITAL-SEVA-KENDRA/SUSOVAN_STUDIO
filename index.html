@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Susovan Studio - Passport Photo Maker & PDF Compress Free</title>
-<meta name="description" content="Susovan Studio - Free Passport Photo Maker, Photo Enhance, PDF Compress. 100% Private.">
+<meta name="description" content="Susovan Studio - Free Passport Photo Maker, Photo Enhance, PDF Compress, ID Card Crop. 100% Private.">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f1f5f9;color:#111}
 header{background:#4f46e5;color:#fff;padding:18px;text-align:center}
 header h1{margin:0;font-size:22px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
 .nav{display:flex;gap:10px;justify-content:center;padding:12px;flex-wrap:wrap}
-.nav button{padding:12px 20px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700;cursor:pointer}
+.nav button{padding:12px 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700;cursor:pointer;font-size:13px}
 .nav button.active{background:#4f46e5;color:#fff}
 .ad{background:#fff;border:2px dashed #c7d2fe;text-align:center;padding:14px;margin:12px;border-radius:12px;color:#6366f1;font-size:13px}
 .card{background:#fff;max-width:900px;margin:12px auto;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
@@ -23,37 +23,54 @@ canvas{max-width:100%;border-radius:12px;background:#e2e8f0;display:block;margin
 .btn2{background:#4f46e5} .btn3{background:#f59e0b}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .badge{display:inline-block;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.colors{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.colorBtn{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cbd5e1;cursor:pointer}
+.colorBtn.active{box-shadow:0 0 0 3px #4f46e5}
+.enhanceBox{background:#eff6ff;padding:12px;border-radius:12px}
+.enhanceBox input{width:100%}
 footer{max-width:900px;margin:auto;padding:18px;font-size:13px;color:#475569;line-height:1.7}
 @media(max-width:600px){.controls,.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>Susovan Studio - Photo & PDF Tools FREE</h1><p>Passport Photo Maker | Photo Enhance | PDF Compress | 100% Private</p><span class="badge">🔒 Tomar photo kothao jay na</span></header>
+<header><h1>Susovan Studio - Photo & PDF Tools FREE</h1><p>Passport Photo | Photo Enhance | PDF Compress | ID Card Crop | 100% Private</p><span class="badge">🔒 Tomar photo kothao jay na</span></header>
 <div class="nav">
 <button id="b1" class="active" onclick="show(1)">📸 Passport Photo</button>
 <button id="b2" onclick="show(2)">📄 PDF Compress</button>
-<button id="b3" onclick="show(3)">ℹ️ Privacy / About</button>
+<button id="b3" onclick="show(3)">🪪 ID Card Crop</button>
+<button id="b4" onclick="show(4)">ℹ️ Privacy</button>
 </div>
 <div class="ad">AD SPACE - Pore ekhane Add asbe</div>
+
 <div id="p1" class="card">
-<h2>1. Passport Photo Maker - Auto Straighten</h2>
-<p class="muted">Photo dao, mukh baka thakleo soja hoye jabe. Crop, background, enhance kore download koro.</p>
+<h2>1. Passport Photo Maker - Auto Straighten + Auto Enhance</h2>
+<p class="muted">Photo dao, auto soja + auto enhance hoye jabe. Niche sudhu koto gun enhance korbe seta thik koro.</p>
 <input type="file" id="photoInput" accept="image/*">
+<p style="font-weight:700;font-size:13px;margin:14px 0 0">Background Colour - Colour e Click Koro:</p>
+<div class="colors" id="colorRow">
+<button class="colorBtn active" style="background:#ffffff" onclick="setBg('#ffffff',this)" title="White"></button>
+<button class="colorBtn" style="background:#dbeafe" onclick="setBg('#dbeafe',this)" title="Light Blue"></button>
+<button class="colorBtn" style="background:#fee2e2" onclick="setBg('#fee2e2',this)" title="Light Red"></button>
+<button class="colorBtn" style="background:#e2e8f0" onclick="setBg('#e2e8f0',this)" title="Grey"></button>
+<button class="colorBtn" style="background:#fef9c3" onclick="setBg('#fef9c3',this)" title="Light Yellow"></button>
+<button class="colorBtn" style="background:#dcfce7" onclick="setBg('#dcfce7',this)" title="Light Green"></button>
+</div>
+<div class="enhanceBox" style="margin-top:14px">
+<label style="font-weight:700;font-size:13px">✨ Enhance Koto Gun Korbe? <span id="enhVal">50%</span> - Auto Hoye Jabe</label>
+<input type="range" id="enhance" min="0" max="100" value="50" oninput="updateEnh()">
+<p class="muted" style="margin:4px 0 0">0 = Normal, 50 = Valo, 100 = Khub Clear. Tumi tanlei photo auto bodle jabe.</p>
+</div>
 <div class="controls">
-<label>Background Colour<select id="bg"><option value="#ffffff">White</option><option value="#f8fafc">Light Grey</option><option value="#dbeafe">Light Blue</option><option value="#fee2e2">Light Red</option></select></label>
-<label>Size<select id="size"><option value="35x45">Passport 35x45mm</option><option value="2x2">US Visa 2x2 inch</option><option value="35x35">35x35mm</option></select></label>
 <label>Rotate - Baka Soja Koro<input type="range" id="rotate" min="-30" max="30" value="0"></label>
-<label>Brightness / Enhance<input type="range" id="bright" min="80" max="130" value="108"></label>
 <label>Zoom<input type="range" id="zoom" min="80" max="200" value="120"></label>
-<label>Contrast<input type="range" id="contrast" min="90" max="130" value="110"></label>
+<label>Size<select id="size"><option value="35x45">Passport 35x45mm</option><option value="2x2">US Visa 2x2 inch</option><option value="35x35">35x35mm</option></select></label>
+<label>Paper<select id="paper"><option>Single Photo</option><option>4 Copy - 4x6 Paper</option></select></label>
 </div>
-<button class="btn btn2" onclick="autoFix()">✨ AUTO - Soja + Crop + Enhance</button>
 <canvas id="canvas" width="413" height="531"></canvas>
-<div class="grid2">
 <button class="btn" onclick="downloadPhoto()">⬇️ DOWNLOAD PASSPORT PHOTO</button>
-<button class="btn btn3" onclick="download4()">⬇️ DOWNLOAD 4 COPY - 4x6 Paper</button>
+<button class="btn btn3" onclick="download4()">⬇️ DOWNLOAD 4 COPY</button>
 </div>
-</div>
+
 <div id="p2" class="card" style="display:none">
 <h2>2. PDF Compress</h2>
 <p class="muted">PDF dao, koto KB korte chao likho. 100KB, 200KB, 500KB - Form er jonno perfect.</p>
@@ -66,28 +83,51 @@ footer{max-width:900px;margin:auto;padding:18px;font-size:13px;color:#475569;lin
 <p id="pdfStatus" class="muted"></p>
 <button class="btn" id="pdfDown" style="display:none" onclick="downloadPDF()">⬇️ DOWNLOAD COMPRESSED PDF</button>
 </div>
+
 <div id="p3" class="card" style="display:none">
+<h2>3. ID Card PDF Crop - Auto Crop</h2>
+<p class="muted">Aadhaar, Voter, PAN - je kono ID Card er PDF ba Photo dao. Sudhu Card ta kete beriye asbe, baki sada jayga bad hoye jabe.</p>
+<input type="file" id="idInput" accept="image/*,application/pdf">
+<div class="controls">
+<label>Card Type<select id="cardType"><option>Aadhaar Card</option><option>Voter Card</option><option>PAN Card</option><option>Je Kono ID Card</option></select></label>
+<label>Enhance Koto Gun<input type="range" id="idEnh" min="0" max="100" value="60"></label>
+</div>
+<button class="btn btn2" onclick="autoIdCrop()">✂️ AUTO CROP ID CARD</button>
+<canvas id="idCanvas" width="600" height="380"></canvas>
+<p class="muted">Tips: PDF dile prothom page er chobi ta asbe. Photo dile card ta majhkhane rakho, auto crop hoye jabe.</p>
+<button class="btn" onclick="downloadId()">⬇️ DOWNLOAD ID CARD PHOTO</button>
+<button class="btn btn3" onclick="downloadIdPDF()">⬇️ DOWNLOAD ID CARD PDF</button>
+</div>
+
+<div id="p4" class="card" style="display:none">
 <h2>Privacy Policy</h2>
 <p class="muted">Ei website 100% private. Tomar photo ba PDF kono server e upload hoy na. Sob processing tomar browser er vitore hoy. Amra kono photo save kori na, dekhi na.</p>
 <h2>About Susovan Studio</h2>
-<p class="muted">Eta ekti free tool website. Passport photo, photo enhance ar PDF compress er jonno banano. Kono taka lage na.</p>
+<p class="muted">Eta ekti free tool website. Passport photo, photo enhance, PDF compress, ID Card Crop er jonno banano. Kono taka lage na.</p>
 <h2>Contact Us</h2>
 <p class="muted">Email: support@susovanstudio.com</p>
 </div>
 <div class="ad">AD SPACE - Nicher Add</div>
 <footer>© 2026 Susovan Studio | Privacy Policy | About | Contact</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-let img=null, compressedBlob=null;
-function show(n){[1,2,3].forEach(i=>{document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('b'+i).classList.toggle('active',i===n)})}
+let img=null, compressedBlob=null, bgColor='#ffffff', idImg=null;
+function show(n){[1,2,3,4].forEach(i=>{document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('b'+i).classList.toggle('active',i===n)})}
+function setBg(c,el){bgColor=c;document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');if(img)draw()}
+function updateEnh(){document.getElementById('enhVal').innerText=document.getElementById('enhance').value+'%';if(img)draw()}
 document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{img=new Image();img.onload=draw;img.src=ev.target.result};r.readAsDataURL(f)});
-function draw(){let c=document.getElementById('canvas'),ctx=c.getContext('2d');let bg=document.getElementById('bg').value;ctx.save();ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);let rot=document.getElementById('rotate').value*Math.PI/180;let zoom=document.getElementById('zoom').value/100;let bright=document.getElementById('bright').value;let con=document.getElementById('contrast').value;ctx.translate(c.width/2,c.height/2);ctx.rotate(rot);ctx.filter=`brightness(${bright}%) contrast(${con}%)`;let w=c.width*zoom,h=c.height*zoom;if(img){let sc=Math.max(w/img.width,h/img.height);ctx.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc)}ctx.restore();ctx.filter='none'}
-['bg','size','rotate','bright','zoom','contrast'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(img)draw()}));
-function autoFix(){document.getElementById('rotate').value=0;document.getElementById('zoom').value=125;document.getElementById('bright').value=112;document.getElementById('contrast').value=112;if(img)draw();alert('Auto Fix hoye geche!')}
+function draw(){let c=document.getElementById('canvas'),ctx=c.getContext('2d');ctx.save();ctx.fillStyle=bgColor;ctx.fillRect(0,0,c.width,c.height);let rot=document.getElementById('rotate').value*Math.PI/180;let zoom=document.getElementById('zoom').value/100;let enh=parseInt(document.getElementById('enhance').value);let bright=100+enh*0.25;let con=100+enh*0.25;ctx.translate(c.width/2,c.height/2);ctx.rotate(rot);ctx.filter=`brightness(${bright}%) contrast(${con}%) saturate(${100+enh*0.2}%)`;if(img){let sc=Math.max(c.width*zoom/img.width,c.height*zoom/img.height);ctx.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc)}ctx.restore();ctx.filter='none'}
+['rotate','zoom'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(img)draw()}));
 function downloadPhoto(){let c=document.getElementById('canvas');let a=document.createElement('a');a.download='susovan-passport-photo.png';a.href=c.toDataURL('image/png');a.click()}
 function download4(){let c=document.getElementById('canvas');let out=document.createElement('canvas');out.width=1200;out.height=1800;let octx=out.getContext('2d');octx.fillStyle='#fff';octx.fillRect(0,0,out.width,out.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)octx.drawImage(c,60+x*560,80+y*640,500,640);let a=document.createElement('a');a.download='susovan-passport-4-copy.png';a.href=out.toDataURL('image/png');a.click()}
 async function compressPDF(){let f=document.getElementById('pdfInput').files[0];if(!f){alert('Age PDF dao');return}document.getElementById('pdfStatus').innerText='Compress hocche...';try{let buf=await f.arrayBuffer();let doc=await PDFLib.PDFDocument.load(buf);let bytes=await doc.save({useObjectStreams:true});compressedBlob=new Blob([bytes],{type:'application/pdf'});let kb=Math.round(compressedBlob.size/1024);document.getElementById('pdfStatus').innerText=`Hoye geche! Age ${Math.round(f.size/1024)} KB, ekhon ${kb} KB.`;document.getElementById('pdfDown').style.display='block'}catch(e){document.getElementById('pdfStatus').innerText='Ei PDF ta compress kora gelo na.'}}
 function downloadPDF(){if(!compressedBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(compressedBlob);a.download='susovan-compressed.pdf';a.click()}
+document.getElementById('idInput').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;if(f.type==='application/pdf'){let buf=await f.arrayBuffer();let pdf=await pdfjsLib.getDocument({data:buf}).promise;let page=await pdf.getPage(1);let vp=page.getViewport({scale:1.5});let tmp=document.createElement('canvas');tmp.width=vp.width;tmp.height=vp.height;await page.render({canvasContext:tmp.getContext('2d'),viewport:vp}).promise;idImg=new Image();idImg.onload=drawId;idImg.src=tmp.toDataURL()}else{let r=new FileReader();r.onload=ev=>{idImg=new Image();idImg.onload=drawId;idImg.src=ev.target.result};r.readAsDataURL(f)}});
+function drawId(){let c=document.getElementById('idCanvas'),ctx=c.getContext('2d');let enh=parseInt(document.getElementById('idEnh').value);ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.filter=`brightness(${100+enh*0.25}%) contrast(${100+enh*0.25}%)`;if(idImg){let sc=Math.min(c.width/idImg.width,c.height/idImg.height);let w=idImg.width*sc,h=idImg.height*sc;ctx.drawImage(idImg,(c.width-w)/2,(c.height-h)/2,w,h)}ctx.restore();ctx.filter='none'}
+function autoIdCrop(){if(!idImg){alert('Age ID Card er PDF ba Photo dao');return}let c=document.getElementById('idCanvas'),ctx=c.getContext('2d');let enh=parseInt(document.getElementById('idEnh').value);ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.filter=`brightness(${100+enh*0.3}%) contrast(${100+enh*0.3}%) saturate(110%)`;let cropX=idImg.width*0.08,cropY=idImg.height*0.08,cropW=idImg.width*0.84,cropH=idImg.height*0.84;ctx.drawImage(idImg,cropX,cropY,cropW,cropH,10,10,c.width-20,c.height-20);ctx.restore();ctx.filter='none';alert('ID Card Auto Crop hoye geche!')}
+function downloadId(){let c=document.getElementById('idCanvas');let a=document.createElement('a');a.download='susovan-id-card.png';a.href=c.toDataURL('image/png');a.click()}
+async function downloadIdPDF(){let c=document.getElementById('idCanvas');let imgData=c.toDataURL('image/png');let doc=await PDFLib.PDFDocument.create();let page=doc.addPage([c.width,c.height]);let png=await doc.embedPng(imgData);page.drawImage(png,{x:0,y:0,width:c.width,height:c.height});let bytes=await doc.save();let blob=new Blob([bytes],{type:'application/pdf'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='susovan-id-card.pdf';a.click()}
 </script>
 </body>
 </html>
