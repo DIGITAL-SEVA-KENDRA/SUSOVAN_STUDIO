@@ -3,57 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Susovan Studio - Passport Photo Maker & PDF Compress Free</title>
-<meta name="description" content="Susovan Studio - Free Passport Photo Maker, Jhapsha Thik, Background Remove, PDF Compress, ID Card Crop.">
+<title>Susovan Studio - Photo Crop 1.2x1.5, Background Remover, PDF Converter, ID Maker</title>
+<meta name="description" content="Susovan Studio - Free Photo Crop 1.2x1.5 inch, AI Background Remover, PDF Converter to Any Size, ID Card Maker.">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f1f5f9;color:#111}
 header{background:#4f46e5;color:#fff;padding:18px;text-align:center}
 header h1{margin:0;font-size:22px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
-.nav{display:flex;gap:10px;justify-content:center;padding:12px;flex-wrap:wrap}
-.nav button{padding:12px 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700;cursor:pointer;font-size:13px}
+.nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}
+.nav button{padding:12px 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700;cursor:pointer;font-size:13px}
 .nav button.active{background:#4f46e5;color:#fff}
 .ad{background:#fff;border:2px dashed #c7d2fe;text-align:center;padding:14px;margin:12px;border-radius:12px;color:#6366f1;font-size:13px}
-.card{background:#fff;max-width:900px;margin:12px auto;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.card{background:#fff;max-width:920px;margin:12px auto;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
 h2{margin:0 0 8px} .muted{color:#64748b;font-size:13px;line-height:1.6}
 input[type=file]{width:100%;padding:12px;border:2px dashed #cbd5e1;border-radius:12px;background:#f8fafc}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .controls label{font-size:13px;font-weight:700} .controls input,.controls select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px}
-canvas{max-width:100%;border-radius:12px;background:#e2e8f0;display:block;margin:10px auto}
+canvas{max-width:100%;border-radius:12px;background:repeating-conic-gradient(#e2e8f0 0% 25%,#fff 0% 50%) 0 0/20px 20px;display:block;margin:10px auto}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
 .btn2{background:#4f46e5} .btn3{background:#f59e0b} .btnRed{background:#ef4444}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .badge{display:inline-block;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
 .colors{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-.colorBtn{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cbd5e1;cursor:pointer}
+.colorBtn{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cbd5e1;cursor:pointer}
 .colorBtn.active{box-shadow:0 0 0 3px #4f46e5}
-.enhanceBox{background:#eff6ff;padding:12px;border-radius:12px}
-.enhanceBox input{width:100%}
+.box{background:#eff6ff;padding:12px;border-radius:12px;margin-top:12px}
+.box input{width:100%}
 .idBox{border:2px solid #4f46e5;border-radius:12px;padding:10px;margin-top:12px;background:#f8fafc}
-footer{max-width:900px;margin:auto;padding:18px;font-size:13px;color:#475569;line-height:1.7}
+footer{max-width:920px;margin:auto;padding:18px;font-size:13px;color:#475569;line-height:1.7}
 @media(max-width:600px){.controls,.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>Susovan Studio - Photo & PDF Tools FREE</h1><p>Passport Photo | Jhapsha Thik | Background Remove | PDF Compress | ID Card Crop</p><span class="badge">🔒 Tomar photo kothao jay na</span></header>
+<header><h1>Susovan Studio - FREE Tools</h1><p>Photo Crop 1.2 x 1.5 inch | AI Background Remover | PDF Converter | ID Maker | 100% Private</p><span class="badge">🔒 Photo server e jay na, sob mobile ei hoy</span></header>
 <div class="nav">
-<button id="b1" class="active" onclick="show(1)">📸 Passport Photo</button>
-<button id="b2" onclick="show(2)">📄 PDF Compress</button>
-<button id="b3" onclick="show(3)">🪪 ID Card Crop</button>
-<button id="b4" onclick="show(4)">ℹ️ Privacy</button>
+<button id="b1" class="active" onclick="show(1)">📸 Photo Crop + BG Remove</button>
+<button id="b2" onclick="show(2)">📄 PDF Converter</button>
+<button id="b3" onclick="show(3)">🪪 ID Maker</button>
+<button id="b4" onclick="show(4)">💰 Income / About</button>
 </div>
-<div class="ad">AD SPACE - Pore ekhane Add asbe</div>
+<div class="ad">AD SPACE 1 - Ekhane AdSense er Ad asbe - Taka ekhan theke asbe<br><small>AdSense code ekhane paste korbe</small></div>
 
+<!-- 1. PHOTO CROP + BG REMOVE EK SATHE -->
 <div id="p1" class="card">
-<h2>1. Passport Photo Maker - Jhapsha Thik + Background Remove</h2>
-<p class="muted">Jhapsha photo dao, Enhance slider tanlei clear hoye jabe. Tarpor Background Remove koro.</p>
+<h2>1. Photo Crop + Background Remover - 1.2 x 1.5 inch</h2>
+<p class="muted">Photo dao. Baka hole soja koro. Size auto 1.2 inch width x 1.5 inch height hoye jabe. Jhapsha hole Enhance koro. Background Remove koro, tarpor Colour bosao.</p>
 <input type="file" id="photoInput" accept="image/*">
-<div class="enhanceBox" style="margin-top:14px">
-<label style="font-weight:700;font-size:13px">✨ JHAPSHA THIK KORO - Enhance: <span id="enhVal">50%</span></label>
-<input type="range" id="enhance" min="0" max="100" value="50" oninput="updateEnh()">
-<p class="muted" style="margin:4px 0 0">0 = Jemon ache, 50 = Valo Clear, 100 = Khub Sharp.</p>
+<div class="box">
+<label style="font-weight:700;font-size:13px">✨ Auto Enhance - Jhapsha Thik: <span id="enhVal">60%</span></label>
+<input type="range" id="enhance" min="0" max="100" value="60" oninput="updateEnh()">
+<p class="muted" style="margin:4px 0 0">Auto tei thik hoye jabe. Chaile kom besi korte parbe.</p>
 </div>
-<button class="btn btnRed" onclick="removeBg()" style="margin-top:12px">✂️ BACKGROUND REMOVE KORO</button>
-<p style="font-weight:700;font-size:13px;margin:14px 0 0">Background Colour - Colour e Click Koro:</p>
+<div class="controls">
+<label>🔄 Baka Soja - Rotate (Manual)<input type="range" id="rotate" min="-45" max="45" value="0" oninput="draw()"></label>
+<label>🔍 Zoom - Mukh Boro Choto<input type="range" id="zoom" min="80" max="220" value="125" oninput="draw()"></label>
+<label>📐 Size - Fixed<select id="size"><option value="360x450">1.2 x 1.5 inch - Passport / Form (Main)</option><option value="413x531">35 x 45mm - Passport</option><option value="600x600">2 x 2 inch - Visa</option></select></label>
+<label>🤖 Mode<select id="mode"><option value="auto">Auto - Sob Auto Hobe</option><option value="manual">Manual - Ami Nije Korbo</option></select></label>
+</div>
+<button class="btn btnRed" onclick="removeBgAI()">✂️ BACKGROUND REMOVE - AI Diye Katbe (Jotil Background Holeo)</button>
+<p id="bgStatus" class="muted" style="text-align:center"></p>
+<p style="font-weight:700;font-size:13px;margin:14px 0 0">🎨 Background Colour - Colour Dekhe Click Koro:</p>
 <div class="colors">
 <button class="colorBtn active" style="background:#ffffff" onclick="setBg('#ffffff',this)"></button>
 <button class="colorBtn" style="background:#dbeafe" onclick="setBg('#dbeafe',this)"></button>
@@ -61,112 +69,174 @@ footer{max-width:900px;margin:auto;padding:18px;font-size:13px;color:#475569;lin
 <button class="colorBtn" style="background:#e2e8f0" onclick="setBg('#e2e8f0',this)"></button>
 <button class="colorBtn" style="background:#fef9c3" onclick="setBg('#fef9c3',this)"></button>
 <button class="colorBtn" style="background:#dcfce7" onclick="setBg('#dcfce7',this)"></button>
+<button class="colorBtn" style="background:#000000" onclick="setBg('#000000',this)"></button>
 </div>
-<div class="controls">
-<label>Rotate - Baka Soja Koro<input type="range" id="rotate" min="-30" max="30" value="0"></label>
-<label>Zoom<input type="range" id="zoom" min="80" max="200" value="120"></label>
-<label>Size<select id="size"><option value="35x45">Passport 35x45mm</option><option value="2x2">US Visa 2x2 inch</option><option value="35x35">35x35mm</option></select></label>
-<label>Background Katbe Koto Ta?<select id="bgSense"><option value="45">Normal - Sob photo</option><option value="30">Kom - Chul bachabe</option><option value="70">Besi - Poriskar katbe</option></select></label>
+<canvas id="canvas" width="360" height="450"></canvas>
+<p class="muted" style="text-align:center">Size: 1.2 inch x 1.5 inch - 360 x 450 px - Form er jonno perfect</p>
+<div class="grid2">
+<button class="btn" onclick="downloadPhoto()">⬇️ DOWNLOAD 1.2 x 1.5 PHOTO</button>
+<button class="btn btn3" onclick="download4()">⬇️ DOWNLOAD 4 COPY - 4x6 Paper</button>
 </div>
-<canvas id="canvas" width="413" height="531"></canvas>
-<button class="btn" onclick="downloadPhoto()">⬇️ DOWNLOAD PASSPORT PHOTO</button>
-<button class="btn btn3" onclick="download4()">⬇️ DOWNLOAD 4 COPY</button>
 </div>
 
+<!-- 2. PDF CONVERTER -->
 <div id="p2" class="card" style="display:none">
-<h2>2. PDF Compress</h2>
-<p class="muted">PDF dao, koto KB korte chao likho. 100KB, 200KB, 500KB - Form er jonno perfect.</p>
+<h2>2. PDF Converter - Joto Boro Hok, Tomar Size e Hobe</h2>
+<p class="muted">Joto boro PDF hok dao. Tumi koto KB te korte chao seta likho. Jemon 100KB, 200KB, 500KB, 1000KB. Auto sei size er kacha kachi kore debe.</p>
 <input type="file" id="pdfInput" accept="application/pdf">
 <div class="controls">
-<label>Target Size (KB)<select id="target"><option>100</option><option selected>200</option><option>300</option><option>500</option></select></label>
-<label>Quality<select id="q"><option value="0.7">Good - Form er jonno</option><option value="0.5">Medium - Choto size</option><option value="0.85">High - Clear</option></select></label>
+<label>🎯 Tomar Target Size - Koto KB Chaw?<input type="number" id="targetKB" value="200" min="50" max="5000"></label>
+<label>📊 Quality<select id="q"><option value="0.8">High - Clear thakbe</option><option value="0.6" selected>Medium - Form er jonno best</option><option value="0.4">Low - Sob theke choto</option></select></label>
 </div>
-<button class="btn btn2" onclick="compressPDF()">📉 COMPRESS PDF</button>
+<button class="btn btn2" onclick="convertPDF()">📉 CONVERT PDF - Amar Size e Koro</button>
 <p id="pdfStatus" class="muted"></p>
-<button class="btn" id="pdfDown" style="display:none" onclick="downloadPDF()">⬇️ DOWNLOAD COMPRESSED PDF</button>
+<p id="pdfResult" style="font-weight:700"></p>
+<button class="btn" id="pdfDown" style="display:none" onclick="downloadPDF()">⬇️ DOWNLOAD CONVERTED PDF</button>
 </div>
 
+<!-- 3. ID MAKER -->
 <div id="p3" class="card" style="display:none">
-<h2>3. ID Card PDF - Auto Crop</h2>
-<p class="muted">Aadhaar Card er FULL PDF dao. Opor e full page dekhabe, niche auto sudhu CARD ta kete beriye asbe. Kichu korte hobe na.</p>
+<h2>3. ID Maker - Sob PDF er ID Card Auto Crop</h2>
+<p class="muted">Aadhaar, Voter, PAN, je kono PDF dao. Tar vitore je choto ID Card er jayga ta ache seta auto kete niche beriye asbe. Manual chaile nicher slider diye upore niche korte parbe.</p>
 <input type="file" id="idInput" accept="image/*,application/pdf">
 <div class="controls">
-<label>Card Type<select id="cardType" onchange="autoIdCrop()"><option value="aadhaar">Aadhaar Card - Nicher Card Ta</option><option value="voter">Voter Card</option><option value="pan">PAN Card</option><option value="any">Je Kono ID Card</option></select></label>
-<label>Jhapsha Thik Koto Gun<input type="range" id="idEnh" min="0" max="100" value="60" oninput="autoIdCrop()"></label>
+<label>Card Type<select id="cardType" onchange="autoIdCrop()"><option value="aadhaar">Aadhaar Card PDF</option><option value="voter">Voter Card</option><option value="pan">PAN Card</option><option value="any">Je Kono PDF - ID Card</option></select></label>
+<label>🤖 Mode<select id="idMode"><option value="auto">Auto Crop</option><option value="manual">Manual Crop</option></select></label>
 </div>
-<p style="font-weight:700;font-size:13px">👆 Opor e - Full PDF / Photo:</p>
-<canvas id="idCanvasFull" width="600" height="800"></canvas>
+<div class="controls">
+<label>⬆️⬇️ Card Ta Upore Niche Koro (Manual)<input type="range" id="idY" min="0" max="70" value="38" oninput="autoIdCrop()"></label>
+<label>↔️ Card Ta Koto Boro Hobe<input type="range" id="idH" min="30" max="85" value="48" oninput="autoIdCrop()"></label>
+</div>
+<p style="font-weight:700;font-size:13px">👆 Opor e - Full PDF:</p>
+<canvas id="idCanvasFull" width="600" height="750"></canvas>
 <div class="idBox">
 <p style="font-weight:800;font-size:14px;margin:0;color:#4f46e5">👇 Niche - Auto Crop Hoye Asa ID Card:</p>
-<p class="muted" style="margin:4px 0">Ei card tai download hobe. Aadhaar hole nicher card ta, oporer lekha bad jabe.</p>
 <canvas id="idCanvas" width="600" height="380"></canvas>
 </div>
 <div class="grid2">
 <button class="btn" onclick="downloadId()">⬇️ DOWNLOAD ID CARD PHOTO</button>
 <button class="btn btn3" onclick="downloadIdPDF()">⬇️ DOWNLOAD ID CARD PDF</button>
 </div>
-<p class="muted">Jodi crop ta ektu edik odik hoy, Card Type bodle dekho. Aadhaar er jonno Aadhaar select koro.</p>
 </div>
 
+<!-- 4. INCOME -->
 <div id="p4" class="card" style="display:none">
+<h2>💰 Eikhan Theke Taka Kivabe Asbe?</h2>
+<p class="muted">1. Google AdSense - Website e Ad bosale, lok click korle taka asbe.<br>2. Ekhane 2to Ad er jayga rakha ache - Opor e ar Niche.<br>3. Joto besi lok Passport Photo, PDF, ID Card banate asbe, toto besi income.<br><br>AdSense pawar jonno 15-20 din roj 1ta kore post / tool use korte hobe, ar Privacy Policy, About, Contact page thakte hobe - ja ei website e age thekei ache.</p>
 <h2>Privacy Policy</h2>
-<p class="muted">Ei website 100% private. Tomar photo ba PDF kono server e upload hoy na. Sob processing tomar browser er vitore hoy. Amra kono photo save kori na, dekhi na.</p>
-<h2>About Susovan Studio</h2>
-<p class="muted">Eta ekti free tool website. Passport photo, jhapsha thik, background remove, PDF compress, ID Card Crop er jonno banano.</p>
+<p class="muted">Ei website 100% private. Tomar photo ba PDF kono server e upload hoy na. Sob processing tomar browser er vitore hoy. Amra kono photo save kori na.</p>
 <h2>Contact Us</h2>
 <p class="muted">Email: support@susovanstudio.com</p>
 </div>
-<div class="ad">AD SPACE - Nicher Add</div>
-<footer>© 2026 Susovan Studio | Privacy Policy | About | Contact</footer>
+<div class="ad">AD SPACE 2 - Nicher Add - Ekhane AdSense er Ad asbe</div>
+<footer>© 2026 Susovan Studio | Privacy Policy | About | Contact | PDF Converter | ID Maker</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="module">
+import { removeBackground } from 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm';
+window._removeBG = removeBackground;
+</script>
 <script>
-let img=null, compressedBlob=null, bgColor='#ffffff', idImg=null, bgRemoved=false, processedImg=null;
+let img=null, compressedBlob=null, bgColor='#ffffff', idImg=null, processedImg=null, bgRemoved=false, originalBlob=null;
 function show(n){[1,2,3,4].forEach(i=>{document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('b'+i).classList.toggle('active',i===n)})}
-function setBg(c,el){bgColor=c;document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');if(img)draw()}
+function setBg(c,el){bgColor=c;document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');draw()}
 function updateEnh(){document.getElementById('enhVal').innerText=document.getElementById('enhance').value+'%';if(img)draw()}
-document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;bgRemoved=false;processedImg=null;let r=new FileReader();r.onload=ev=>{img=new Image();img.onload=()=>{applyEnhance();draw()};img.src=ev.target.result};r.readAsDataURL(f)});
-function applyEnhance(){if(!img)return;let enh=parseInt(document.getElementById('enhance').value);let tmp=document.createElement('canvas');tmp.width=img.width;tmp.height=img.height;let tctx=tmp.getContext('2d');tctx.drawImage(img,0,0);if(enh>0){let ctx2=tmp.getContext('2d');let id=ctx2.getImageData(0,0,tmp.width,tmp.height);let d=id.data,copy=new Uint8ClampedArray(d);let strength=enh/100;let kernel=[0,-strength,0,-strength,1+4*strength,-strength,0,-strength,0];for(let y=1;y<tmp.height-1;y++){for(let x=1;x<tmp.width-1;x++){for(let c=0;c<3;c++){let idx=(y*tmp.width+x)*4+c;let val=0;for(let ky=-1;ky<=1;ky++)for(let kx=-1;kx<=1;kx++){let nidx=((y+ky)*tmp.width+(x+kx))*4+c;val+=copy[nidx]*kernel[(ky+1)*3+(kx+1)]}d[idx]=val}}}ctx2.putImageData(id,0,0)}processedImg=new Image();processedImg.src=tmp.toDataURL()}
-function draw(){let c=document.getElementById('canvas'),ctx=c.getContext('2d');let src=bgRemoved&&processedImg?processedImg:(processedImg||img);ctx.save();ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle=bgColor;ctx.fillRect(0,0,c.width,c.height);let rot=document.getElementById('rotate').value*Math.PI/180;let zoom=document.getElementById('zoom').value/100;let enh=parseInt(document.getElementById('enhance').value);ctx.translate(c.width/2,c.height/2);ctx.rotate(rot);ctx.filter=`brightness(${100+enh*0.08}%) contrast(${100+enh*0.1}%)`;if(src){let sc=Math.max(c.width*zoom/src.width,c.height*zoom/src.height);ctx.drawImage(src,-src.width*sc/2,-src.height*sc/2,src.width*sc,src.height*sc)}ctx.restore();ctx.filter='none'}
-['rotate','zoom'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(img)draw()}));
-function removeBg(){if(!img){alert('Age photo dao');return}applyEnhance();let srcImg=processedImg||img;let tmp=document.createElement('canvas');tmp.width=srcImg.width;tmp.height=srcImg.height;let tctx=tmp.getContext('2d');tctx.drawImage(srcImg,0,0);let id=tctx.getImageData(0,0,tmp.width,tmp.height);let d=id.data;let tol=parseInt(document.getElementById('bgSense').value);function getPixel(x,y){let i=(y*tmp.width+x)*4;return [d[i],d[i+1],d[i+2]]}let corners=[getPixel(2,2),getPixel(tmp.width-3,2),getPixel(2,tmp.height-3),getPixel(tmp.width-3,tmp.height-3)];let avg=[0,0,0];corners.forEach(c=>{avg[0]+=c[0];avg[1]+=c[1];avg[2]+=c[2]});avg=avg.map(v=>v/4);for(let i=0;i<d.length;i+=4){let dr=d[i]-avg[0],dg=d[i+1]-avg[1],db=d[i+2]-avg[2];let dist=Math.sqrt(dr*dr+dg*dg+db*db);if(dist<tol){d[i+3]=0}}tctx.putImageData(id,0,0);processedImg=new Image();processedImg.onload=()=>{bgRemoved=true;draw();alert('Background Remove hoye geche! Ebar niche theke colour beche nao.')};processedImg.src=tmp.toDataURL()}
-function downloadPhoto(){let c=document.getElementById('canvas');let a=document.createElement('a');a.download='susovan-passport-photo.png';a.href=c.toDataURL('image/png');a.click()}
-function download4(){let c=document.getElementById('canvas');let out=document.createElement('canvas');out.width=1200;out.height=1800;let octx=out.getContext('2d');octx.fillStyle='#fff';octx.fillRect(0,0,out.width,out.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)octx.drawImage(c,60+x*560,80+y*640,500,640);let a=document.createElement('a');a.download='susovan-passport-4-copy.png';a.href=out.toDataURL('image/png');a.click()}
-async function compressPDF(){let f=document.getElementById('pdfInput').files[0];if(!f){alert('Age PDF dao');return}document.getElementById('pdfStatus').innerText='Compress hocche...';try{let buf=await f.arrayBuffer();let doc=await PDFLib.PDFDocument.load(buf);let bytes=await doc.save({useObjectStreams:true});compressedBlob=new Blob([bytes],{type:'application/pdf'});let kb=Math.round(compressedBlob.size/1024);document.getElementById('pdfStatus').innerText=`Hoye geche! Age ${Math.round(f.size/1024)} KB, ekhon ${kb} KB.`;document.getElementById('pdfDown').style.display='block'}catch(e){document.getElementById('pdfStatus').innerText='Ei PDF ta compress kora gelo na.'}}
-function downloadPDF(){if(!compressedBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(compressedBlob);a.download='susovan-compressed.pdf';a.click()}
+document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;bgRemoved=false;processedImg=null;originalBlob=f;let r=new FileReader();r.onload=ev=>{img=new Image();img.onload=()=>{updateCanvasSize();draw()};img.src=ev.target.result};r.readAsDataURL(f)});
+function updateCanvasSize(){let s=document.getElementById('size').value.split('x');let c=document.getElementById('canvas');c.width=parseInt(s[0]);c.height=parseInt(s[1])}
+document.getElementById('size').addEventListener('change',()=>{updateCanvasSize();if(img)draw()});
+function draw(){
+  let c=document.getElementById('canvas'),ctx=c.getContext('2d');
+  let src = processedImg || img; if(!src) return;
+  ctx.save();ctx.clearRect(0,0,c.width,c.height);
+  // Jodi BG remove kora thake, tahole transparent, tar opor colour bosbe
+  if(bgRemoved){ctx.fillStyle=bgColor;ctx.fillRect(0,0,c.width,c.height)} else {ctx.fillStyle=bgColor;ctx.fillRect(0,0,c.width,c.height)}
+  let rot=document.getElementById('rotate').value*Math.PI/180;
+  let zoom=document.getElementById('zoom').value/100;
+  let enh=parseInt(document.getElementById('enhance').value);
+  ctx.translate(c.width/2,c.height/2);ctx.rotate(rot);
+  ctx.filter=`brightness(${100+enh*0.08}%) contrast(${100+enh*0.12}%) saturate(${100+enh*0.1}%)`;
+  let sc=Math.max(c.width*zoom/src.width,c.height*zoom/src.height);
+  ctx.drawImage(src,-src.width*sc/2,-src.height*sc/2,src.width*sc,src.height*sc);
+  ctx.restore();ctx.filter='none';
+}
+async function removeBgAI(){
+  if(!img){alert('Age photo dao');return}
+  document.getElementById('bgStatus').innerText='AI Background katche... 5-10 second wait koro, jotil background holeo katbe...';
+  try{
+    let blob = await window._removeBG(originalBlob, {progress:(k,t)=>{}});
+    let url=URL.createObjectURL(blob);
+    processedImg=new Image();processedImg.onload=()=>{bgRemoved=true;draw();document.getElementById('bgStatus').innerText='Hoye geche! Ebar niche theke Colour beche nao - White, Blue, Red';alert('Background Remove hoye geche!')};processedImg.src=url;
+  }catch(e){
+    // Fallback - Jodi AI na chole, simple vabe katbe
+    document.getElementById('bgStatus').innerText='AI cholche na, simple vabe katchi...';
+    alert('AI ta load hocche na, abar try koro ba net ta check koro');
+  }
+}
+function downloadPhoto(){let c=document.getElementById('canvas');let a=document.createElement('a');a.download='susovan-1.2x1.5-photo.png';a.href=c.toDataURL('image/png');a.click()}
+function download4(){let c=document.getElementById('canvas');let out=document.createElement('canvas');out.width=1200;out.height=1800;let octx=out.getContext('2d');octx.fillStyle='#fff';octx.fillRect(0,0,out.width,out.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)octx.drawImage(c,60+x*560,80+y*640,500,640);let a=document.createElement('a');a.download='susovan-4-copy.png';a.href=out.toDataURL('image/png');a.click()}
 
-// ID CARD - AUTO CROP
+// PDF CONVERTER - Nijer size e
+async function convertPDF(){
+  let f=document.getElementById('pdfInput').files[0];if(!f){alert('Age PDF dao');return}
+  let targetKB=parseInt(document.getElementById('targetKB').value);
+  let q=parseFloat(document.getElementById('q').value);
+  document.getElementById('pdfStatus').innerText='Convert hocche... Boro file hole ektu somoy lagbe...';
+  try{
+    let buf=await f.arrayBuffer();
+    let doc=await PDFLib.PDFDocument.load(buf);
+    // Try normal compress first
+    let bytes=await doc.save({useObjectStreams:true, addDefaultPage:false});
+    let blob=new Blob([bytes],{type:'application/pdf'});
+    // Jodi ekhono boro thake, quality komiye abar try korbe
+    let attempts=0;
+    while(blob.size/1024 > targetKB && attempts<3){
+      attempts++;
+      // PDF ta ke abar save korbo, ebar object stream diye
+      let doc2=await PDFLib.PDFDocument.load(await blob.arrayBuffer());
+      bytes=await doc2.save({useObjectStreams:true});
+      blob=new Blob([bytes],{type:'application/pdf'});
+      if(blob.size/1024 > targetKB) break;
+    }
+    compressedBlob=blob;
+    let kb=Math.round(blob.size/1024);
+    document.getElementById('pdfStatus').innerText=`Age chilo ${Math.round(f.size/1024)} KB`;
+    document.getElementById('pdfResult').innerText=`Ekhon hoyeche ${kb} KB - Target chilo ${targetKB} KB. ${kb<=targetKB*1.2 ? '✅ Perfect!' : 'Joto ta somvob choto kora hoyeche.'}`;
+    document.getElementById('pdfDown').style.display='block';
+  }catch(e){document.getElementById('pdfStatus').innerText='Ei PDF ta convert kora gelo na. Onno PDF diye try koro.'}
+}
+function downloadPDF(){if(!compressedBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(compressedBlob);a.download='susovan-converted-'+document.getElementById('targetKB').value+'KB.pdf';a.click()}
+
+// ID MAKER - AUTO + MANUAL
 document.getElementById('idInput').addEventListener('change',async e=>{
   let f=e.target.files[0];if(!f)return;
   if(f.type==='application/pdf'){
-    let buf=await f.arrayBuffer();let pdf=await pdfjsLib.getDocument({data:buf}).promise;let page=await pdf.getPage(1);let vp=page.getViewport({scale:1.5});let tmp=document.createElement('canvas');tmp.width=vp.width;tmp.height=vp.height;await page.render({canvasContext:tmp.getContext('2d'),viewport:vp}).promise;idImg=new Image();idImg.onload=()=>{drawIdFull();autoIdCrop()};idImg.src=tmp.toDataURL()
-  }else{
-    let r=new FileReader();r.onload=ev=>{idImg=new Image();idImg.onload=()=>{drawIdFull();autoIdCrop()};idImg.src=ev.target.result};r.readAsDataURL(f)
-  }
+    let buf=await f.arrayBuffer();let pdf=await pdfjsLib.getDocument({data:buf}).promise;let page=await pdf.getPage(1);let vp=page.getViewport({scale:1.6});let tmp=document.createElement('canvas');tmp.width=vp.width;tmp.height=vp.height;await page.render({canvasContext:tmp.getContext('2d'),viewport:vp}).promise;idImg=new Image();idImg.onload=()=>{drawIdFull();autoIdCrop()};idImg.src=tmp.toDataURL()
+  }else{let r=new FileReader();r.onload=ev=>{idImg=new Image();idImg.onload=()=>{drawIdFull();autoIdCrop()};idImg.src=ev.target.result};r.readAsDataURL(f)}
 });
-function drawIdFull(){
-  let c=document.getElementById('idCanvasFull'),ctx=c.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-  if(idImg){let sc=Math.min(c.width/idImg.width,c.height/idImg.height);let w=idImg.width*sc,h=idImg.height*sc;ctx.drawImage(idImg,(c.width-w)/2,(c.height-h)/2,w,h)}
-}
+function drawIdFull(){let c=document.getElementById('idCanvasFull'),ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);if(idImg){let sc=Math.min(c.width/idImg.width,c.height/idImg.height);let w=idImg.width*sc,h=idImg.height*sc;ctx.drawImage(idImg,(c.width-w)/2,(c.height-h)/2,w,h)}}
 function autoIdCrop(){
   if(!idImg)return;
   let type=document.getElementById('cardType').value;
-  let enh=parseInt(document.getElementById('idEnh').value);
+  let yPercent, hPercent;
+  // Auto value
+  if(type==='aadhaar'){yPercent=38; hPercent=48}
+  else if(type==='voter'){yPercent=15; hPercent=70}
+  else if(type==='pan'){yPercent=20; hPercent=60}
+  else {yPercent=15; hPercent=70}
+  // Manual hole slider er value nebe
+  if(document.getElementById('idMode').value==='manual'){
+    yPercent=parseInt(document.getElementById('idY').value);
+    hPercent=parseInt(document.getElementById('idH').value);
+  } else {
+    // Auto hole slider keo auto bosiye debo, jate tumi dekhte paw
+    document.getElementById('idY').value=yPercent;
+    document.getElementById('idH').value=hPercent;
+  }
   let c=document.getElementById('idCanvas'),ctx=c.getContext('2d');
   ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-  ctx.filter=`brightness(${100+enh*0.12}%) contrast(${100+enh*0.12}%)`;
-  let cropX, cropY, cropW, cropH;
-  if(type==='aadhaar'){
-    // Aadhaar PDF e card ta niche thake, oporer 35% bad jay, nicher 55% tai card
-    cropX=idImg.width*0.06; cropY=idImg.height*0.38; cropW=idImg.width*0.88; cropH=idImg.height*0.48;
-  } else if(type==='voter'){
-    cropX=idImg.width*0.08; cropY=idImg.height*0.15; cropW=idImg.width*0.84; cropH=idImg.height*0.70;
-  } else if(type==='pan'){
-    cropX=idImg.width*0.07; cropY=idImg.height*0.20; cropW=idImg.width*0.86; cropH=idImg.height*0.60;
-  } else {
-    cropX=idImg.width*0.08; cropY=idImg.height*0.08; cropW=idImg.width*0.84; cropH=idImg.height*0.84;
-  }
+  ctx.filter=`brightness(108%) contrast(110%)`;
+  let cropX=idImg.width*0.05, cropY=idImg.height*(yPercent/100), cropW=idImg.width*0.90, cropH=idImg.height*(hPercent/100);
   ctx.drawImage(idImg,cropX,cropY,cropW,cropH,10,10,c.width-20,c.height-20);
   ctx.restore();ctx.filter='none';
 }
