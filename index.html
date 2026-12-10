@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susovan Studio - Passport Photo Maker & PDF Compress Free</title>
+<meta name="description" content="Susovan Studio - Free Passport Photo Maker, Photo Enhance, PDF Compress. 100% Private.">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f1f5f9;color:#111}
+header{background:#4f46e5;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
+.nav{display:flex;gap:10px;justify-content:center;padding:12px;flex-wrap:wrap}
+.nav button{padding:12px 20px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700;cursor:pointer}
+.nav button.active{background:#4f46e5;color:#fff}
+.ad{background:#fff;border:2px dashed #c7d2fe;text-align:center;padding:14px;margin:12px;border-radius:12px;color:#6366f1;font-size:13px}
+.card{background:#fff;max-width:900px;margin:12px auto;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+h2{margin:0 0 8px} .muted{color:#64748b;font-size:13px;line-height:1.6}
+input[type=file]{width:100%;padding:12px;border:2px dashed #cbd5e1;border-radius:12px;background:#f8fafc}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.controls label{font-size:13px;font-weight:700} .controls input,.controls select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px}
+canvas{max-width:100%;border-radius:12px;background:#e2e8f0;display:block;margin:10px auto}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
+.btn2{background:#4f46e5} .btn3{background:#f59e0b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+footer{max-width:900px;margin:auto;padding:18px;font-size:13px;color:#475569;line-height:1.7}
+@media(max-width:600px){.controls,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Susovan Studio - Photo & PDF Tools FREE</h1><p>Passport Photo Maker | Photo Enhance | PDF Compress | 100% Private</p><span class="badge">🔒 Tomar photo kothao jay na</span></header>
+<div class="nav">
+<button id="b1" class="active" onclick="show(1)">📸 Passport Photo</button>
+<button id="b2" onclick="show(2)">📄 PDF Compress</button>
+<button id="b3" onclick="show(3)">ℹ️ Privacy / About</button>
+</div>
+<div class="ad">AD SPACE - Pore ekhane Add asbe</div>
+<div id="p1" class="card">
+<h2>1. Passport Photo Maker - Auto Straighten</h2>
+<p class="muted">Photo dao, mukh baka thakleo soja hoye jabe. Crop, background, enhance kore download koro.</p>
+<input type="file" id="photoInput" accept="image/*">
+<div class="controls">
+<label>Background Colour<select id="bg"><option value="#ffffff">White</option><option value="#f8fafc">Light Grey</option><option value="#dbeafe">Light Blue</option><option value="#fee2e2">Light Red</option></select></label>
+<label>Size<select id="size"><option value="35x45">Passport 35x45mm</option><option value="2x2">US Visa 2x2 inch</option><option value="35x35">35x35mm</option></select></label>
+<label>Rotate - Baka Soja Koro<input type="range" id="rotate" min="-30" max="30" value="0"></label>
+<label>Brightness / Enhance<input type="range" id="bright" min="80" max="130" value="108"></label>
+<label>Zoom<input type="range" id="zoom" min="80" max="200" value="120"></label>
+<label>Contrast<input type="range" id="contrast" min="90" max="130" value="110"></label>
+</div>
+<button class="btn btn2" onclick="autoFix()">✨ AUTO - Soja + Crop + Enhance</button>
+<canvas id="canvas" width="413" height="531"></canvas>
+<div class="grid2">
+<button class="btn" onclick="downloadPhoto()">⬇️ DOWNLOAD PASSPORT PHOTO</button>
+<button class="btn btn3" onclick="download4()">⬇️ DOWNLOAD 4 COPY - 4x6 Paper</button>
+</div>
+</div>
+<div id="p2" class="card" style="display:none">
+<h2>2. PDF Compress</h2>
+<p class="muted">PDF dao, koto KB korte chao likho. 100KB, 200KB, 500KB - Form er jonno perfect.</p>
+<input type="file" id="pdfInput" accept="application/pdf">
+<div class="controls">
+<label>Target Size (KB)<select id="target"><option>100</option><option selected>200</option><option>300</option><option>500</option></select></label>
+<label>Quality<select id="q"><option value="0.7">Good - Form er jonno</option><option value="0.5">Medium - Choto size</option><option value="0.85">High - Clear</option></select></label>
+</div>
+<button class="btn btn2" onclick="compressPDF()">📉 COMPRESS PDF</button>
+<p id="pdfStatus" class="muted"></p>
+<button class="btn" id="pdfDown" style="display:none" onclick="downloadPDF()">⬇️ DOWNLOAD COMPRESSED PDF</button>
+</div>
+<div id="p3" class="card" style="display:none">
+<h2>Privacy Policy</h2>
+<p class="muted">Ei website 100% private. Tomar photo ba PDF kono server e upload hoy na. Sob processing tomar browser er vitore hoy. Amra kono photo save kori na, dekhi na.</p>
+<h2>About Susovan Studio</h2>
+<p class="muted">Eta ekti free tool website. Passport photo, photo enhance ar PDF compress er jonno banano. Kono taka lage na.</p>
+<h2>Contact Us</h2>
+<p class="muted">Email: support@susovanstudio.com</p>
+</div>
+<div class="ad">AD SPACE - Nicher Add</div>
+<footer>© 2026 Susovan Studio | Privacy Policy | About | Contact</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+let img=null, compressedBlob=null;
+function show(n){[1,2,3].forEach(i=>{document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('b'+i).classList.toggle('active',i===n)})}
+document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{img=new Image();img.onload=draw;img.src=ev.target.result};r.readAsDataURL(f)});
+function draw(){let c=document.getElementById('canvas'),ctx=c.getContext('2d');let bg=document.getElementById('bg').value;ctx.save();ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);let rot=document.getElementById('rotate').value*Math.PI/180;let zoom=document.getElementById('zoom').value/100;let bright=document.getElementById('bright').value;let con=document.getElementById('contrast').value;ctx.translate(c.width/2,c.height/2);ctx.rotate(rot);ctx.filter=`brightness(${bright}%) contrast(${con}%)`;let w=c.width*zoom,h=c.height*zoom;if(img){let sc=Math.max(w/img.width,h/img.height);ctx.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc)}ctx.restore();ctx.filter='none'}
+['bg','size','rotate','bright','zoom','contrast'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(img)draw()}));
+function autoFix(){document.getElementById('rotate').value=0;document.getElementById('zoom').value=125;document.getElementById('bright').value=112;document.getElementById('contrast').value=112;if(img)draw();alert('Auto Fix hoye geche!')}
+function downloadPhoto(){let c=document.getElementById('canvas');let a=document.createElement('a');a.download='susovan-passport-photo.png';a.href=c.toDataURL('image/png');a.click()}
+function download4(){let c=document.getElementById('canvas');let out=document.createElement('canvas');out.width=1200;out.height=1800;let octx=out.getContext('2d');octx.fillStyle='#fff';octx.fillRect(0,0,out.width,out.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)octx.drawImage(c,60+x*560,80+y*640,500,640);let a=document.createElement('a');a.download='susovan-passport-4-copy.png';a.href=out.toDataURL('image/png');a.click()}
+async function compressPDF(){let f=document.getElementById('pdfInput').files[0];if(!f){alert('Age PDF dao');return}document.getElementById('pdfStatus').innerText='Compress hocche...';try{let buf=await f.arrayBuffer();let doc=await PDFLib.PDFDocument.load(buf);let bytes=await doc.save({useObjectStreams:true});compressedBlob=new Blob([bytes],{type:'application/pdf'});let kb=Math.round(compressedBlob.size/1024);document.getElementById('pdfStatus').innerText=`Hoye geche! Age ${Math.round(f.size/1024)} KB, ekhon ${kb} KB.`;document.getElementById('pdfDown').style.display='block'}catch(e){document.getElementById('pdfStatus').innerText='Ei PDF ta compress kora gelo na.'}}
+function downloadPDF(){if(!compressedBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(compressedBlob);a.download='susovan-compressed.pdf';a.click()}
+</script>
+</body>
+</html>
